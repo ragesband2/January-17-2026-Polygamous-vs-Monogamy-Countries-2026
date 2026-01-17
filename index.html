@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamous vs Monogamy Countries 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #4CAF50, #F44336);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        h1:hover {
+            transform: scale(1.05);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background-color: rgba(255, 255, 255, 0.1);
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .polygamous {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .monogamy {
+            color: #F44336;
+            font-weight: bold;
+        }
+        
+        .country-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: all 2s ease;
+            filter: saturate(1);
+        }
+        
+        .country-img:hover {
+            filter: saturate(2) hue-rotate(180deg);
+            box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.5);
+            transform: scale(1.2);
+        }
+        
+        .country-name {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 5px;
+            border-radius: 5px;
+        }
+        
+        .country-name:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin: 30px 0 15px;
+            color: #fff;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .section-title:hover {
+            transform: scale(1.05);
+        }
+        
+        .green-section {
+            color: #4CAF50;
+        }
+        
+        .red-section {
+            color: #F44336;
+        }
+        
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .voice-btn {
+            background: linear-gradient(45deg, #4CAF50, #F44336);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .note {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-style: italic;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #aaa;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            th, td {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            
+            .country-img {
+                width: 30px;
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="mainTitle">Polygamous vs Monogamy Countries 2026</h1>
+            <p class="subtitle">Isang paghahambing sa mga batas ukol sa kasal sa iba't ibang bansa</p>
+        </header>
+        
+        <div class="controls">
+            <button class="voice-btn" id="maleVoiceBtn">Boses ng Lalaki</button>
+            <button class="voice-btn" id="femaleVoiceBtn">Boses ng Babae</button>
+        </div>
+        
+        <div class="table-container">
+            <h2 class="section-title green-section" id="polygamousTitle">Mga Bansa na Nagpapahintulot sa Polygamy (Berde)</h2>
+            <table id="polygamousTable">
+                <thead>
+                    <tr>
+                        <th>Bansa</th>
+                        <th>Rehiyon</th>
+                        <th>Legal na Status</th>
+                        <th>Flag</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="country-name polygamous" data-text="Saudi Arabia">Saudi Arabia</td>
+                        <td>Gitnang Silangan</td>
+                        <td>Legal para sa mga Muslim</td>
+                        <td><img src="https://picsum.photos/seed/saudi/100/100.jpg" alt="Saudi Arabia" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name polygamous" data-text="United Arab Emirates">United Arab Emirates</td>
+                        <td>Gitnang Silangan</td>
+                        <td>Legal para sa mga Muslim</td>
+                        <td><img src="https://picsum.photos/seed/uae/100/100.jpg" alt="UAE" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name polygamous" data-text="Qatar">Qatar</td>
+                        <td>Gitnang Silangan</td>
+                        <td>Legal para sa mga Muslim</td>
+                        <td><img src="https://picsum.photos/seed/qatar/100/100.jpg" alt="Qatar" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name polygamous" data-text="Kuwait">Kuwait</td>
+                        <td>Gitnang Silangan</td>
+                        <td>Legal para sa mga Muslim</td>
+                        <td><img src="https://picsum.photos/seed/kuwait/100/100.jpg" alt="Kuwait" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name polygamous" data-text="Iran">Iran</td>
+                        <td>Gitnang Silangan</td>
+                        <td>Legal para sa mga Muslim</td>
+                        <td><img src="https://picsum.photos/seed/iran/100/100.jpg" alt="Iran" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name polygamous" data-text="Afghanistan">Afghanistan</td>
+                        <td>Asya</td>
+                        <td>Legal para sa mga Muslim</td>
+                        <td><img src="https://picsum.photos/seed/afghanistan/100/100.jpg" alt="Afghanistan" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name polygamous" data-text="Pakistan">Pakistan</td>
+                        <td>Asya</td>
+                        <td>Legal para sa mga Muslim</td>
+                        <td><img src="https://picsum.photos/seed/pakistan/100/100.jpg" alt="Pakistan" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name polygamous" data-text="Bangladesh">Bangladesh</td>
+                        <td>Asya</td>
+                        <td>Legal para sa mga Muslim</td>
+                        <td><img src="https://picsum.photos/seed/bangladesh/100/100.jpg" alt="Bangladesh" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name polygamous" data-text="Libya">Libya</td>
+                        <td>Africa</td>
+                        <td>Legal para sa mga Muslim</td>
+                        <td><img src="https://picsum.photos/seed/libya/100/100.jpg" alt="Libya" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name polygamous" data-text="Egypt">Egypt</td>
+                        <td>Africa</td>
+                        <td>Legal para sa mga Muslim</td>
+                        <td><img src="https://picsum.photos/seed/egypt/100/100.jpg" alt="Egypt" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name polygamous" data-text="Sudan">Sudan</td>
+                        <td>Africa</td>
+                        <td>Legal para sa mga Muslim</td>
+                        <td><img src="https://picsum.photos/seed/sudan/100/100.jpg" alt="Sudan" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name polygamous" data-text="Morocco">Morocco</td>
+                        <td>Africa</td>
+                        <td>Legal para sa mga Muslim</td>
+                        <td><img src="https://picsum.photos/seed/morocco/100/100.jpg" alt="Morocco" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name polygamous" data-text="Jordan">Jordan</td>
+                        <td>Gitnang Silangan</td>
+                        <td>Legal para sa mga Muslim</td>
+                        <td><img src="https://picsum.photos/seed/jordan/100/100.jpg" alt="Jordan" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name polygamous" data-text="Yemen">Yemen</td>
+                        <td>Gitnang Silangan</td>
+                        <td>Legal para sa mga Muslim</td>
+                        <td><img src="https://picsum.photos/seed/yemen/100/100.jpg" alt="Yemen" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name polygamous" data-text="Oman">Oman</td>
+                        <td>Gitnang Silangan</td>
+                        <td>Legal para sa mga Muslim</td>
+                        <td><img src="https://picsum.photos/seed/oman/100/100.jpg" alt="Oman" class="country-img"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="table-container">
+            <h2 class="section-title red-section" id="monogamyTitle">Mga Bansa na Nagpapahintulot Lamang sa Monogamy (Pula)</h2>
+            <table id="monogamyTable">
+                <thead>
+                    <tr>
+                        <th>Bansa</th>
+                        <th>Rehiyon</th>
+                        <th>Legal na Status</th>
+                        <th>Flag</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="country-name monogamy" data-text="United States">United States</td>
+                        <td>Hilagang Amerika</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/usa/100/100.jpg" alt="USA" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Canada">Canada</td>
+                        <td>Hilagang Amerika</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/canada/100/100.jpg" alt="Canada" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="United Kingdom">United Kingdom</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/uk/100/100.jpg" alt="UK" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="France">France</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/france/100/100.jpg" alt="France" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Germany">Germany</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/germany/100/100.jpg" alt="Germany" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Italy">Italy</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/italy/100/100.jpg" alt="Italy" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Spain">Spain</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/spain/100/100.jpg" alt="Spain" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Sweden">Sweden</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/sweden/100/100.jpg" alt="Sweden" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Norway">Norway</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/norway/100/100.jpg" alt="Norway" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Denmark">Denmark</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/denmark/100/100.jpg" alt="Denmark" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Netherlands">Netherlands</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/netherlands/100/100.jpg" alt="Netherlands" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Belgium">Belgium</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/belgium/100/100.jpg" alt="Belgium" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Switzerland">Switzerland</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/switzerland/100/100.jpg" alt="Switzerland" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Austria">Austria</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/austria/100/100.jpg" alt="Austria" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Ireland">Ireland</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/ireland/100/100.jpg" alt="Ireland" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Portugal">Portugal</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/portugal/100/100.jpg" alt="Portugal" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Finland">Finland</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/finland/100/100.jpg" alt="Finland" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Greece">Greece</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/greece/100/100.jpg" alt="Greece" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Poland">Poland</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/poland/100/100.jpg" alt="Poland" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Romania">Romania</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/romania/100/100.jpg" alt="Romania" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Japan">Japan</td>
+                        <td>Asya-Pasipiko</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/japan/100/100.jpg" alt="Japan" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="South Korea">South Korea</td>
+                        <td>Asya-Pasipiko</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/southkorea/100/100.jpg" alt="South Korea" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Australia">Australia</td>
+                        <td>Asya-Pasipiko</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/australia/100/100.jpg" alt="Australia" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="New Zealand">New Zealand</td>
+                        <td>Asya-Pasipiko</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/newzealand/100/100.jpg" alt="New Zealand" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Singapore">Singapore</td>
+                        <td>Asya-Pasipiko</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/singapore/100/100.jpg" alt="Singapore" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Philippines">Philippines</td>
+                        <td>Asya-Pasipiko</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/philippines/100/100.jpg" alt="Philippines" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Thailand">Thailand</td>
+                        <td>Asya-Pasipiko</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/thailand/100/100.jpg" alt="Thailand" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Vietnam">Vietnam</td>
+                        <td>Asya-Pasipiko</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/vietnam/100/100.jpg" alt="Vietnam" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Malaysia">Malaysia</td>
+                        <td>Asya-Pasipiko</td>
+                        <td>Monogamy para sa non-Muslim</td>
+                        <td><img src="https://picsum.photos/seed/malaysia/100/100.jpg" alt="Malaysia" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Indonesia">Indonesia</td>
+                        <td>Asya-Pasipiko</td>
+                        <td>Monogamy para sa non-Muslim</td>
+                        <td><img src="https://picsum.photos/seed/indonesia/100/100.jpg" alt="Indonesia" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Brazil">Brazil</td>
+                        <td>Latin Amerika</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/brazil/100/100.jpg" alt="Brazil" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Mexico">Mexico</td>
+                        <td>Latin Amerika</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/mexico/100/100.jpg" alt="Mexico" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Argentina">Argentina</td>
+                        <td>Latin Amerika</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/argentina/100/100.jpg" alt="Argentina" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Colombia">Colombia</td>
+                        <td>Latin Amerika</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/colombia/100/100.jpg" alt="Colombia" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Chile">Chile</td>
+                        <td>Latin Amerika</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/chile/100/100.jpg" alt="Chile" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Peru">Peru</td>
+                        <td>Latin Amerika</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/peru/100/100.jpg" alt="Peru" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Venezuela">Venezuela</td>
+                        <td>Latin Amerika</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/venezuela/100/100.jpg" alt="Venezuela" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Kenya">Kenya</td>
+                        <td>Africa</td>
+                        <td>Monogamy sa pambansang batas</td>
+                        <td><img src="https://picsum.photos/seed/kenya/100/100.jpg" alt="Kenya" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Nigeria">Nigeria</td>
+                        <td>Africa</td>
+                        <td>Monogamy sa pambansang batas</td>
+                        <td><img src="https://picsum.photos/seed/nigeria/100/100.jpg" alt="Nigeria" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="South Africa">South Africa</td>
+                        <td>Africa</td>
+                        <td>Monogamy sa pambansang batas</td>
+                        <td><img src="https://picsum.photos/seed/southafrica/100/100.jpg" alt="South Africa" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Israel">Israel</td>
+                        <td>Gitnang Silangan</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/israel/100/100.jpg" alt="Israel" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Russia">Russia</td>
+                        <td>Europa/Asya</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/russia/100/100.jpg" alt="Russia" class="country-img"></td>
+                    </tr>
+                    <tr>
+                        <td class="country-name monogamy" data-text="Ukraine">Ukraine</td>
+                        <td>Europa</td>
+                        <td>Monogamy lamang</td>
+                        <td><img src="https://picsum.photos/seed/ukraine/100/100.jpg" alt="Ukraine" class="country-img"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="note">
+            <p><strong>Tandaan:</strong> Ang listahang ito ay nakatuon sa mga pambansang batas na nagpapahintulot o nagbabawal sa polygamy. Ang ilang mga bansa (hal., Nigeria, South Africa) may mga lokal na kustomeng praktis, ngunit hindi ito legal na kinikilala. Karamihan sa mga Kanluranin at sekular na bansa ay nagpapatupad ng mahigpit na monogamy.</p>
+        </div>
+        
+        <footer>
+            <p>&copy; 2026 Polygamous vs Monogamy Countries. Lahat ng karapatan ay nakalaan.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Text-to-speech functionality
+        let currentVoice = null;
+        let maleVoice = null;
+        let femaleVoice = null;
+        
+        // Load voices
+        function loadVoices() {
+            const voices = speechSynthesis.getVoices();
+            
+            // Find Tagalog voices if available, otherwise use English
+            maleVoice = voices.find(voice => voice.name.includes('Male') && (voice.lang.includes('tl') || voice.lang.includes('en')));
+            femaleVoice = voices.find(voice => voice.name.includes('Female') && (voice.lang.includes('tl') || voice.lang.includes('en')));
+            
+            // If specific gender voices not found, use any available voice
+            if (!maleVoice) maleVoice = voices.find(voice => voice.lang.includes('tl')) || voices[0];
+            if (!femaleVoice) femaleVoice = voices.find(voice => voice.lang.includes('tl')) || voices[1] || voices[0];
+            
+            // Set default voice
+            currentVoice = maleVoice;
+        }
+        
+        // Ensure voices are loaded
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        
+        // Initial load
+        loadVoices();
+        
+        // Set voice buttons
+        document.getElementById('maleVoiceBtn').addEventListener('click', function() {
+            currentVoice = maleVoice;
+            speak('Lalaki ang napiling boses.');
+        });
+        
+        document.getElementById('femaleVoiceBtn').addEventListener('click', function() {
+            currentVoice = femaleVoice;
+            speak('Babae ang napiling boses.');
+        });
+        
+        // Speak function
+        function speak(text) {
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.voice = currentVoice;
+            utterance.lang = 'tl-PH'; // Tagalog (Philippines)
+            utterance.rate = 0.9; // Slightly slower for clarity
+            utterance.pitch = 1.0;
+            utterance.volume = 1.0;
+            
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        // Add click event to all country names
+        document.querySelectorAll('.country-name').forEach(element => {
+            element.addEventListener('click', function() {
+                const countryName = this.getAttribute('data-text');
+                const isPolygamous = this.classList.contains('polygamous');
+                
+                let message = '';
+                if (isPolygamous) {
+                    message = `${countryName} ay isang bansa kung saan legal ang polygamy para sa mga Muslim.`;
+                } else {
+                    message = `${countryName} ay isang bansa kung saan ang monogamy lamang ang legal na uri ng kasal.`;
+                }
+                
+                speak(message);
+            });
+        });
+        
+        // Add click event to titles
+        document.getElementById('mainTitle').addEventListener('click', function() {
+            speak('Polygamous vs Monogamy Countries 2026. Isang paghahambing sa mga batas ukol sa kasal sa iba't ibang bansa.');
+        });
+        
+        document.getElementById('polygamousTitle').addEventListener('click', function() {
+            speak('Mga Bansa na Nagpapahintulot sa Polygamy. Ito ay mga bansa kung saan legal ang pagkakaroon ng higit sa isang asawa, lalo na para sa mga Muslim.');
+        });
+        
+        document.getElementById('monogamyTitle').addEventListener('click', function() {
+            speak('Mga Bansa na Nagpapahintulot Lamang sa Monogamy. Ito ay mga bansa kung saan ang pagkakaroon ng isang asawa lamang ang legal na uri ng kasal.');
+        });
+        
+        // Add hover effect to images with glow color change
+        document.querySelectorAll('.country-img').forEach(img => {
+            img.addEventListener('mouseenter', function() {
+                const isPolygamous = this.closest('tr').querySelector('.polygamous');
+                if (isPolygamous) {
+                    this.style.boxShadow = '0 0 20px 5px rgba(76, 175, 80, 0.8)'; // Green glow
+                } else {
+                    this.style.boxShadow = '0 0 20px 5px rgba(244, 67, 54, 0.8)'; // Red glow
+                }
+            });
+            
+            img.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '';
+            });
+        });
+        
+        // Add table sorting functionality
+        function sortTable(table, column, asc = true) {
+            const dirModifier = asc ? 1 : -1;
+            const tBody = table.tBodies[0];
+            const rows = Array.from(tBody.querySelectorAll("tr"));
+            
+            // Sort each row
+            const sortedRows = rows.sort((a, b) => {
+                const aColText = a.querySelector(`td:nth-child(${column})`).textContent.trim();
+                const bColText = b.querySelector(`td:nth-child(${column})`).textContent.trim();
+                
+                return aColText > bColText ? (1 * dirModifier) : (-1 * dirModifier);
+            });
+            
+            // Remove all existing TRs from the table
+            while (tBody.firstChild) {
+                tBody.removeChild(tBody.firstChild);
+            }
+            
+            // Re-add the newly sorted rows
+            tBody.append(...sortedRows);
+            
+            // Remember how the column is currently sorted
+            table.querySelectorAll("th").forEach(th => th.classList.remove("th-sort-asc", "th-sort-desc"));
+            table.querySelector(`th:nth-child(${column})`).classList.toggle("th-sort-asc", asc);
+            table.querySelector(`th:nth-child(${column})`).classList.toggle("th-sort-desc", !asc);
+        }
+        
+        // Add click event to table headers for sorting
+        document.querySelectorAll("th").forEach(headerCell => {
+            headerCell.addEventListener("click", () => {
+                const tableElement = headerCell.parentElement.parentElement.parentElement;
+                const headerIndex = Array.prototype.indexOf.call(headerCell.parentElement.children, headerCell);
+                const currentIsAscending = headerCell.classList.contains("th-sort-asc");
+                
+                sortTable(tableElement, headerIndex + 1, !currentIsAscending);
+            });
+        });
+    </script>
+</body>
+</html>
